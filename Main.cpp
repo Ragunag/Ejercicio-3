@@ -19,7 +19,6 @@ int main() {
 
     Usuario* usuario2 = new Usuario("carlos_viajero");
     usuario2->mostrarInfo();
-
     Usuario* usuario3 = new Usuario("maria_arte");
     usuario3->mostrarInfo();
 
