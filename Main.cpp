@@ -1,5 +1,6 @@
 //
 // Created by RAGUS on 18/10/2025.
+// Created by RAGUS on 18/10/2025.
 //
 #include <iostream>
 #include "Usuario.h"
@@ -14,59 +15,59 @@ int main() {
 
     // Paso 1: Crear dos usuarios
     cout << " Creando usuarios...\n" << endl;
-    Usuario* usuario1 = new Usuario("ana_fotografa");
+    auto usuario1 = new Usuario("ana_fotografa");
     usuario1->mostrarInfo();
 
-    Usuario* usuario2 = new Usuario("carlos_viajero");
+    auto usuario2 = new Usuario("carlos_viajero");
     usuario2->mostrarInfo();
-    Usuario* usuario3 = new Usuario("maria_arte");
+
+    auto usuario3 = new Usuario("maria_arte");
     usuario3->mostrarInfo();
 
-    // Paso 2: Un usuario crea una publicación
     cout << "\n\n ACTIVIDAD EN LA RED SOCIAL\n" << endl;
-    cout << string(58, '─') << endl;
+    cout << string(58, '-') << endl;
 
-    Publicacion* publicacion1 = usuario1->crearPublicacion(
+    auto publicacion1 = usuario1->crearPublicacion(
         "https://photos.com/atardecer_playa.jpg",
-        "¡Hermoso atardecer en la playa! #sunset #beach #photography"
+        "Hermoso atardecer en la playa! #sunset #beach #photography"
     );
 
     // Paso 3: Otro usuario comenta y da like
     cout << "\n\n Interacciones con la publicacion...\n" << endl;
 
-    usuario2->comentar(publicacion1, "¡Wow! Increible foto, los colores estan espectaculares");
+    usuario2->comentar(publicacion1, "Wow! Increible foto, los colores estan espectaculares");
     usuario2->darAmorcito(publicacion1);
 
-    // Más interacciones para hacer la simulación más completa
+    // Mas interacciones para hacer la simulacion mas completa
     cout << endl;
-    usuario3->comentar(publicacion1, "Me encanta! ¿Que camara usaste? ");
+    usuario3->comentar(publicacion1, "Me encanta! Que camara usaste?");
     usuario3->darAmorcito(publicacion1);
 
     cout << endl;
-    usuario1->comentar(publicacion1, "Gracias chicos! Usé una Canon EOS R5");
+    usuario1->comentar(publicacion1, "Gracias chicos! Use una Canon EOS R5");
 
-    // Paso 4: Mostrar la información completa de la publicación
+    // Paso 4: Mostrar la informacion completa de la publicacion
     cout << "\n\n MOSTRANDO PUBLICACION COMPLETA\n" << endl;
     publicacion1->mostrarPublicacion();
 
-    // Crear una segunda publicación para más demostración
+    // Crear una segunda publicacion para mas demostracion
     cout << "\n\n Segunda publicacion...\n" << endl;
-    cout << string(58, '─') << endl;
+    cout << string(58, '-') << endl;
 
-    Publicacion* publicacion2 = usuario2->crearPublicacion(
-        "https://photos.com/montaña_aventura.jpg",
-        "Conquistando nuevas alturas ️ #hiking #adventure #nature"
+    auto publicacion2 = usuario2->crearPublicacion(
+        "https://photos.com/montana_aventura.jpg",
+        "Conquistando nuevas alturas #hiking #adventure #nature"
     );
 
-    cout << "\n\n Interacciones con la segunda publicación...\n" << endl;
+    cout << "\n\n Interacciones con la segunda publicacion...\n" << endl;
     usuario1->darAmorcito(publicacion2);
-    usuario1->comentar(publicacion2, "¡Que aventura! Ten cuidado ahi arriba");
+    usuario1->comentar(publicacion2, "Que aventura! Ten cuidado ahi arriba");
 
     cout << endl;
     usuario3->darAmorcito(publicacion2);
     usuario3->comentar(publicacion2, "Impresionante vista!");
 
-    // Intentar dar like dos veces (demostración de validación)
+    // Intentar dar like dos veces (demostracion de validacion)
     cout << "\n\n Probando dar Amorcito dos veces...\n" << endl;
     usuario1->darAmorcito(publicacion2);
 
@@ -83,12 +84,22 @@ int main() {
     cout << "    Total de Amorcitos: 4" << endl;
 
     cout << "\n    Publicacion mas popular:" << endl;
+
+    // Acceso directo a los atributos
     if (publicacion1->cantidadAmorcito > publicacion2->cantidadAmorcito) {
-        cout << "    " << publicacion1->explicacion.substr(0, 40) << "..." << endl;
+        string desc = publicacion1->explicacion;
+        if (desc.length() > 40) {
+            desc = desc.substr(0, 40) + "...";
+        }
+        cout << "    " << desc << endl;
         cout << "    " << publicacion1->autor->NombreUsuario << endl;
     } else {
-        cout << "    " << publicacion2->explicacion.substr(0, 40) << "..." << endl;
-        cout << "    " << publicacion2->autor->NombreUsuario  << endl;
+        string desc = publicacion2->explicacion;
+        if (desc.length() > 40) {
+            desc = desc.substr(0, 40) + "...";
+        }
+        cout << "    " << desc << endl;
+        cout << "    " << publicacion2->autor->NombreUsuario << endl;
     }
 
     cout << "\n Simulacion completada exitosamente!" << endl;
